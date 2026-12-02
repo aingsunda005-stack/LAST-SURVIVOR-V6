@@ -54,7 +54,7 @@ func _process(delta: float) -> void:
 	if _sample_elapsed < 0.75:
 		return
 
-	var avg_fps := float(_sample_frames) / max(0.01, _sample_elapsed)
+	var avg_fps: float = float(_sample_frames) / maxf(0.01, _sample_elapsed)
 	_sample_elapsed = 0.0
 	_sample_frames = 0
 
@@ -85,14 +85,14 @@ func detect_device_capabilities() -> Dictionary:
 	var os_version := OS.get_version()
 	var gpu_name := RenderingServer.get_video_adapter_name()
 	var gpu_vendor := RenderingServer.get_video_adapter_vendor()
-	var cpu_cores := max(1, OS.get_processor_count())
+	var cpu_cores: int = maxi(1, OS.get_processor_count())
 	var screen_size := DisplayServer.window_get_size()
 	var refresh_rate := DisplayServer.screen_get_refresh_rate()
 	if refresh_rate <= 0.0:
 		refresh_rate = 60.0
 
 	var ram_mb := _read_system_ram_mb()
-	var ram_gb := round((float(ram_mb) / 1024.0) * 10.0) / 10.0
+	var ram_gb: float = roundf((float(ram_mb) / 1024.0) * 10.0) / 10.0
 	var android_api := _parse_android_api(os_version) if os_name == "Android" else 0
 
 	var low_gpu := _is_low_end_gpu(gpu_name)
